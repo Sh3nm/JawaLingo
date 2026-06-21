@@ -9,10 +9,10 @@ class MockData {
   MockData._();
 
   static const dailyGoals = [
-    DailyGoal(id: 'santai', label: 'Santai', xpTarget: 50),
-    DailyGoal(id: 'reguler', label: 'Reguler', xpTarget: 100),
-    DailyGoal(id: 'serius', label: 'Serius', xpTarget: 200),
-    DailyGoal(id: 'intensif', label: 'Intensif', xpTarget: 300),
+    DailyGoal(id: 'santai', label: 'Santai', subtitle: '5 menit / hari', xpTarget: 50),
+    DailyGoal(id: 'reguler', label: 'Reguler', subtitle: '10 menit / hari', xpTarget: 100),
+    DailyGoal(id: 'serius', label: 'Serius', subtitle: '20 menit / hari', xpTarget: 200),
+    DailyGoal(id: 'intensif', label: 'Intensif', subtitle: '30 menit / hari', xpTarget: 300),
   ];
 
   static const badges = [

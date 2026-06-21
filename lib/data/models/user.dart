@@ -66,9 +66,15 @@ class AppUser {
 class DailyGoal {
   final String id;
   final String label;
+  final String subtitle;
   final int xpTarget;
 
-  const DailyGoal({required this.id, required this.label, required this.xpTarget});
+  const DailyGoal({
+    required this.id,
+    required this.label,
+    required this.subtitle,
+    required this.xpTarget,
+  });
 }
 
 class AppBadge {

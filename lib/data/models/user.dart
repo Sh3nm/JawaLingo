@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 class AppUser {
   final String id;
   final String name;
@@ -80,14 +82,14 @@ class DailyGoal {
 class AppBadge {
   final String id;
   final String title;
-  final String emoji;
+  final IconData icon;
   final String earnedOn;
   final bool locked;
 
   const AppBadge({
     required this.id,
     required this.title,
-    required this.emoji,
+    required this.icon,
     required this.earnedOn,
     this.locked = false,
   });

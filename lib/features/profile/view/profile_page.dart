@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/section_label.dart';
 import '../../../data/mock/mock_data.dart';
 import '../../../data/models/user.dart';
 import '../../shared/state/user_providers.dart';
@@ -71,7 +72,7 @@ class ProfilePage extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.xl),
-                  Text('🏆 PENCAPAIAN', style: AppTextStyles.labelUppercase),
+                  const SectionLabel(icon: Icons.emoji_events_rounded, text: 'PENCAPAIAN'),
                   const SizedBox(height: AppSpacing.md),
                   GridView.count(
                     crossAxisCount: 3,
@@ -83,46 +84,46 @@ class ProfilePage extends ConsumerWidget {
                     children: badges.map((b) => _BadgeCard(badge: b)).toList(),
                   ),
                   const SizedBox(height: AppSpacing.xl),
-                  Text('⚙️ PENGATURAN', style: AppTextStyles.labelUppercase),
+                  const SectionLabel(icon: Icons.settings_rounded, text: 'PENGATURAN'),
                   const SizedBox(height: AppSpacing.md),
                   _ToggleRow(
-                    emoji: '🔔',
+                    icon: Icons.notifications_rounded,
                     title: 'Notifikasi',
                     subtitle: 'Ingatkan waktu belajar',
                     value: user.notificationsEnabled,
                     onChanged: (v) => ref.read(userProvider.notifier).toggleNotifications(v),
                   ),
                   _ToggleRow(
-                    emoji: '🌙',
+                    icon: Icons.dark_mode_rounded,
                     title: 'Mode Gelap',
                     subtitle: 'Hemat baterai',
                     value: user.darkModeEnabled,
                     onChanged: (v) => ref.read(userProvider.notifier).toggleDarkMode(v),
                   ),
-                  _LinkRow(emoji: '🌐', title: 'Bahasa', onTap: () => context.push('/settings/language')),
-                  _LinkRow(emoji: '🔐', title: 'Ubah Kata Sandi', onTap: () => context.push('/settings/password')),
+                  _LinkRow(icon: Icons.language_rounded, title: 'Bahasa', onTap: () => context.push('/settings/language')),
+                  _LinkRow(icon: Icons.lock_rounded, title: 'Ubah Kata Sandi', onTap: () => context.push('/settings/password')),
                   const SizedBox(height: AppSpacing.xl),
-                  Text('🎵 SUARA', style: AppTextStyles.labelUppercase),
+                  const SectionLabel(icon: Icons.graphic_eq_rounded, text: 'SUARA'),
                   const SizedBox(height: AppSpacing.md),
                   _ToggleRow(
-                    emoji: '🎵',
+                    icon: Icons.music_note_rounded,
                     title: 'Musik Latar',
                     value: user.musicEnabled,
                     onChanged: (v) => ref.read(userProvider.notifier).toggleMusic(v),
                   ),
                   _ToggleRow(
-                    emoji: '🔊',
+                    icon: Icons.volume_up_rounded,
                     title: 'Efek Suara',
                     value: user.sfxEnabled,
                     onChanged: (v) => ref.read(userProvider.notifier).toggleSfx(v),
                   ),
-                  _LinkRow(emoji: '🔈', title: 'Volume', onTap: () => _showVolumeSheet(context, ref, user)),
+                  _LinkRow(icon: Icons.volume_down_rounded, title: 'Volume', onTap: () => _showVolumeSheet(context, ref, user)),
                   const SizedBox(height: AppSpacing.xl),
-                  Text('ℹ️ TENTANG', style: AppTextStyles.labelUppercase),
+                  const SectionLabel(icon: Icons.info_rounded, text: 'TENTANG'),
                   const SizedBox(height: AppSpacing.md),
-                  _InfoRow(emoji: '📧', title: 'Email', subtitle: user.email),
-                  _InfoRow(emoji: '📱', title: 'Versi Aplikasi', subtitle: '1.2.0'),
-                  _LinkRow(emoji: '📜', title: 'Syarat & Privasi', onTap: () => context.push('/legal/terms')),
+                  _InfoRow(icon: Icons.email_rounded, title: 'Email', subtitle: user.email),
+                  _InfoRow(icon: Icons.phone_android_rounded, title: 'Versi Aplikasi', subtitle: '1.2.0'),
+                  _LinkRow(icon: Icons.description_rounded, title: 'Syarat & Privasi', onTap: () => context.push('/legal/terms')),
                   const SizedBox(height: AppSpacing.xl),
                   AppButton(
                     label: 'Keluar Akun',
@@ -236,8 +237,13 @@ class _LogoutDialog extends StatelessWidget {
                   TextSpan(
                     text: 'Kamu harus masuk lagi untuk melanjutkan\n',
                     children: [
+                      const WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: Icon(Icons.local_fire_department_rounded,
+                            size: 14, color: AppColors.accentOrange),
+                      ),
                       TextSpan(
-                        text: '🔥 7 hari',
+                        text: ' 7 hari',
                         style: AppTextStyles.caption.copyWith(
                           color: AppColors.accentOrange,
                           fontWeight: FontWeight.w800,
@@ -371,7 +377,7 @@ class _BadgeCard extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(badge.emoji, style: const TextStyle(fontSize: 26)),
+              Icon(badge.icon, size: 28, color: AppColors.accentOrange),
               const SizedBox(height: AppSpacing.xs),
               Text(badge.title, style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700), textAlign: TextAlign.center),
               Text(badge.earnedOn, style: AppTextStyles.caption),
@@ -384,13 +390,13 @@ class _BadgeCard extends StatelessWidget {
 }
 
 class _ToggleRow extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String title;
   final String? subtitle;
   final bool value;
   final ValueChanged<bool> onChanged;
 
-  const _ToggleRow({required this.emoji, required this.title, this.subtitle, required this.value, required this.onChanged});
+  const _ToggleRow({required this.icon, required this.title, this.subtitle, required this.value, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -401,7 +407,7 @@ class _ToggleRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
           child: Row(
             children: [
-              Text(emoji, style: const TextStyle(fontSize: 20)),
+              Icon(icon, size: 22, color: AppColors.inkMuted),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -422,11 +428,11 @@ class _ToggleRow extends StatelessWidget {
 }
 
 class _LinkRow extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String title;
   final VoidCallback onTap;
 
-  const _LinkRow({required this.emoji, required this.title, required this.onTap});
+  const _LinkRow({required this.icon, required this.title, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -440,7 +446,7 @@ class _LinkRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.lg),
             child: Row(
               children: [
-                Text(emoji, style: const TextStyle(fontSize: 20)),
+                Icon(icon, size: 22, color: AppColors.inkMuted),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(child: Text(title, style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700))),
                 const Icon(Icons.chevron_right_rounded, color: AppColors.inkMuted),
@@ -454,11 +460,11 @@ class _LinkRow extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String title;
   final String subtitle;
 
-  const _InfoRow({required this.emoji, required this.title, required this.subtitle});
+  const _InfoRow({required this.icon, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -469,7 +475,7 @@ class _InfoRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.lg),
           child: Row(
             children: [
-              Text(emoji, style: const TextStyle(fontSize: 20)),
+              Icon(icon, size: 22, color: AppColors.inkMuted),
               const SizedBox(width: AppSpacing.md),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

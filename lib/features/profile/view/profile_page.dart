@@ -142,19 +142,13 @@ class ProfilePage extends ConsumerWidget {
   void _confirmLogout(BuildContext context) {
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Keluar dari akun?'),
-        content: const Text('Kamu perlu masuk lagi untuk melanjutkan belajar.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              context.go('/');
-            },
-            child: Text('Keluar', style: TextStyle(color: AppColors.danger)),
-          ),
-        ],
+      barrierColor: Colors.black.withValues(alpha: 0.62),
+      builder: (ctx) => _LogoutDialog(
+        onCancel: () => Navigator.pop(ctx),
+        onLogout: () {
+          Navigator.pop(ctx);
+          context.go('/');
+        },
       ),
     );
   }
@@ -180,6 +174,161 @@ class ProfilePage extends ConsumerWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _LogoutDialog extends StatelessWidget {
+  final VoidCallback onCancel;
+  final VoidCallback onLogout;
+
+  const _LogoutDialog({required this.onCancel, required this.onLogout});
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 36),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 284),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.28),
+                blurRadius: 34,
+                offset: const Offset(0, 18),
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 24, 18, 14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    color: AppColors.danger.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(AppRadius.full),
+                  ),
+                  alignment: Alignment.center,
+                  child: Image.asset(
+                    'assets/modal_logout.png',
+                    width: 32,
+                    height: 32,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Keluar dari akun?',
+                  style: AppTextStyles.h2.copyWith(fontSize: 17, fontWeight: FontWeight.w800),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                Text.rich(
+                  TextSpan(
+                    text: 'Kamu harus masuk lagi untuk melanjutkan\n',
+                    children: [
+                      TextSpan(
+                        text: '🔥 7 hari',
+                        style: AppTextStyles.caption.copyWith(
+                          color: AppColors.accentOrange,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const TextSpan(text: ' belajar. Streak tetap aman, kok.'),
+                    ],
+                  ),
+                  style: AppTextStyles.caption.copyWith(height: 1.35),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _LogoutDialogButton(
+                        label: 'BATAL',
+                        foregroundColor: AppColors.ink,
+                        backgroundColor: AppColors.surface,
+                        shadowColor: AppColors.border,
+                        borderColor: AppColors.border,
+                        onPressed: onCancel,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _LogoutDialogButton(
+                        label: 'KELUAR',
+                        foregroundColor: Colors.white,
+                        backgroundColor: const Color(0xFFFF4B4B),
+                        shadowColor: AppColors.dangerDark,
+                        onPressed: onLogout,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LogoutDialogButton extends StatelessWidget {
+  final String label;
+  final Color foregroundColor;
+  final Color backgroundColor;
+  final Color shadowColor;
+  final Color? borderColor;
+  final VoidCallback onPressed;
+
+  const _LogoutDialogButton({
+    required this.label,
+    required this.foregroundColor,
+    required this.backgroundColor,
+    required this.shadowColor,
+    required this.onPressed,
+    this.borderColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 48,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: shadowColor,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: ElevatedButton(
+            onPressed: onPressed,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: backgroundColor,
+              foregroundColor: foregroundColor,
+              elevation: 0,
+              minimumSize: Size.zero,
+              padding: EdgeInsets.zero,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: BorderSide(color: borderColor ?? backgroundColor, width: 1.5),
+              ),
+              textStyle: AppTextStyles.button.copyWith(fontSize: 13, fontWeight: FontWeight.w800),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: Text(label),
+          ),
+        ),
       ),
     );
   }
@@ -263,7 +412,7 @@ class _ToggleRow extends StatelessWidget {
                   ],
                 ),
               ),
-              Switch(value: value, activeColor: AppColors.primary, onChanged: onChanged),
+              Switch(value: value, activeThumbColor: AppColors.primary, onChanged: onChanged),
             ],
           ),
         ),
